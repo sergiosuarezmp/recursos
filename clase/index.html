@@ -19,18 +19,22 @@ h3{font-family:"Arial Black",Arial;font-size:21px;margin:28px 0 12px}h3 span{fon
 .yo img{width:74px;height:74px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--lz)}.yo p{margin:0;line-height:1.45;font-size:14.5px}
 .paraq{background:var(--lz);border-radius:18px;padding:16px 18px;line-height:1.55}
 .otra{display:block;text-align:center;margin:22px 0 0;padding:15px;border-radius:14px;background:var(--am);color:#fff;text-decoration:none;font:900 16px "Arial Black",Arial;box-shadow:0 5px 0 var(--tx)}
+.pruebas{display:flex;gap:8px;margin:14px 0 0}.pruebas div{flex:1;background:#fff;border-radius:14px;padding:10px 6px;text-align:center;box-shadow:0 6px 14px rgba(44,47,20,.07)}.pruebas b{display:block;font:900 18px "Arial Black",Arial;color:var(--am)}.pruebas span{font-size:11.5px;color:var(--su);line-height:1.3;display:block}
+.testi{margin:12px 0 0;background:var(--lz);border-radius:16px;padding:14px 16px;font-family:Georgia,serif;font-style:italic;line-height:1.5}.testi span{display:block;font:700 12px Arial;font-style:normal;color:var(--su);margin-top:6px}
 .firma{text-align:center;font-family:Georgia,serif;font-style:italic;color:var(--am);margin:26px 0 0}
 </style><script src="px.js"></script></head><body>
 <div class="hero">
-<div class="etq"><span class="rec"><i></i>CLASE GRATUITA</span><span>MENOS DE 20 MIN</span></div>
-<h1>Cómo crear contenido <span>viral</span> desde cero</h1>
-<p>La clase gratuita donde te enseño, paso a paso, qué publicar en Instagram para que te vea gente que no te conoce. Sin anuncios y sin experiencia.</p>
+<div class="etq"><span class="rec"><i></i>CLASE GRATUITA</span><span>30 MIN · GRATIS</span></div>
+<h1>Qué publicar para que te vea gente <span>nueva</span> (aunque empieces de cero)</h1>
+<p>El método con el que hice un Reel de 936.000 visualizaciones con el móvil. Sin anuncios y sin experiencia.</p>
 </div>
 <div class="caja">
-<form class="form" id="f"><h2>Ver la clase <i>gratis</i> ahora</h2><p>Déjame tu nombre y tu email y se abre al momento.</p>
-<input name="nombre" placeholder="Tu nombre" required autocomplete="given-name"><input name="email" type="email" placeholder="tu@email.com" required autocomplete="email">
+<form class="form" id="f"><h2>Ver la clase <i>gratis</i> ahora</h2><p>Pon tu email y se abre al momento.</p>
+<input name="email" type="email" placeholder="tu@email.com" required autocomplete="email"><input name="nombre" placeholder="Tu nombre (opcional)" autocomplete="given-name">
 <button>▶️ Ver la clase ahora</button>
 <small>Te llegarán mis emails. Te das de baja con un clic. <a href="../legal/privacidad/">Privacidad</a>.</small></form>
+<div class="pruebas"><div><b>936 mil</b><span>visualizaciones en un Reel</span></div><div><b>2,1 M</b><span>para una inmobiliaria en 30 días</span></div><div><b>+10 M</b><span>visitas en total</span></div></div>
+<div class="testi">«Me va perfecto… honestamente creo que fue una decisión muy acertada haber formado parte de esto.»<span>Victor Araujo, alumno del Club</span></div>
 
 <h3>Qué vas a <span>aprender</span></h3>
 <ul class="lista">
@@ -52,8 +56,9 @@ h3{font-family:"Arial Black",Arial;font-size:21px;margin:28px 0 12px}h3 span{fon
 <script>
 var O="directo";try{var m=location.search.match(/[?&]o=([\w-]{1,30})/);if(/[?&]a=1/.test(location.search))m=[0,"ads"];if(m){O=m[1];localStorage.setItem("clase-o",O)}else O=localStorage.getItem("clase-o")||O}catch(e){}
 try{if(/[?&]a=1/.test(location.search))localStorage.setItem("clase-ev","1")}catch(e){}var K="clase-ss";try{if(localStorage.getItem(K)&&!location.search.includes("otra"))location.replace("ver/")}catch(e){}
+try{f.email.addEventListener("focus",function(){try{px("trackCustom","ClaseFormEmpezado")}catch(e){}},{once:true})}catch(e){}
 f.addEventListener("submit",function(e){e.preventDefault();var b=f.querySelector("button");b.disabled=true;b.textContent="Abriendo la clase…";
  var d=new FormData();d.append("fields[email]",f.email.value);d.append("fields[name]",f.nombre.value);d.append("fields[guia]","clase-gratuita");d.append("fields[origen]",O);d.append("ml-submit","1");d.append("anticsrf","true");
- try{px("track","Lead");px("track","CompleteRegistration")}catch(x){}
+ try{px("trackCustom","ClaseRegistroEnviado");px("track","Lead");px("track","CompleteRegistration")}catch(x){}
  fetch("https://assets.mailerlite.com/jsonp/2784457/forms/203759816502412715/subscribe",{method:"POST",body:d,mode:"no-cors"}).finally(function(){try{localStorage.setItem(K,"1");localStorage.setItem(K+"-n",f.nombre.value)}catch(x){}location.href="ver/"})});
 </script><script src="../anim.js"></script></body></html>

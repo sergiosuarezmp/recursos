@@ -1,0 +1,106 @@
+<!doctype html><html lang="es"><head><script>if(location.hostname.endsWith("github.io"))location.replace("https://guias.sergiosuarezmp.com"+location.pathname.replace(/^\/recursos/,"")+location.search)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analiza tu perfil de Instagram con IA · Sergio Suárez</title><link rel="stylesheet" href="../estilo.css"><style>
+.paso{background:#fff;border-radius:22px;padding:22px 18px;box-shadow:0 12px 26px rgba(44,47,20,.1);margin-bottom:16px}
+.paso h2{font-family:"Arial Black",Arial;font-size:21px;margin:0 0 4px}.paso h2 i{font-family:Georgia,serif;color:var(--am)}
+.paso .s{color:var(--su);margin:0 0 6px;font-size:14.5px}
+label{display:flex;align-items:center;gap:8px;font-family:"Arial Black",Arial;font-size:12px;letter-spacing:.06em;margin:18px 0 7px}
+label b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--am);color:#fff;font-size:11px}
+input,textarea{width:100%;padding:13px 14px;border:2px solid #E3E5D2;border-radius:12px;font:16px Arimo,Helvetica,Arial,sans-serif;background:var(--cr);transition:border-color .2s,transform .2s}
+textarea{min-height:90px;resize:vertical}input:focus,textarea:focus{outline:0;border-color:var(--am);transform:scale(1.01)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:9px 13px;border-radius:999px;border:2px solid #E3E5D2;background:var(--cr);font-size:14px;cursor:pointer;transition:all .2s}
+.chips span.on{background:var(--am);border-color:var(--am);color:#fff;transform:rotate(-2deg) scale(1.05)}
+button{width:100%;margin-top:18px;padding:16px;border:0;border-radius:14px;background:var(--am);color:#fff;font-family:"Arial Black",Arial;font-size:17px;cursor:pointer;box-shadow:0 5px 0 var(--tx);animation:late 2.4s 2s ease-in-out infinite}
+@keyframes late{0%,100%{transform:scale(1)}8%{transform:scale(1.035)}16%{transform:scale(1)}}
+.aviso{font-size:11.5px;color:#9a9c86;text-align:center;margin:10px 0 0}
+.calc{display:inline-block;background:#fff;color:var(--tx);border-radius:14px;padding:12px;width:150px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-5deg);animation:flota 5s ease-in-out infinite;position:relative;margin-top:14px}
+.calc .pant{background:var(--lz);border-radius:8px;padding:8px;text-align:right;font-family:"Arial Black",Arial;font-size:26px;color:var(--am)}
+.calc .tec{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.calc .tec i{height:22px;border-radius:6px;background:var(--cr)}
+.calc .tec i:nth-child(3n){background:var(--cl)}
+/* resultado */
+#res{display:none}.nota{text-align:center;padding:26px 18px}
+.aro{position:relative;width:170px;height:170px;margin:0 auto}.aro svg{transform:rotate(-90deg)}
+.aro b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Arial Black",Arial;font-size:46px;color:var(--am)}
+.veredicto{display:inline-block;margin-top:12px;background:var(--lz);border:2px solid var(--tx);border-radius:10px;padding:7px 12px;font-family:"Arial Black",Arial;transform:rotate(-3deg)}
+.item{display:flex;gap:12px;padding:14px 0;border-top:1px solid #EEF0E2}.item:first-child{border-top:0}
+.sem{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px}
+.v{background:#E4E8C8}.a{background:#F6E7B8}.r{background:#F3D3C8}
+.item h3{margin:0 0 3px;font-family:"Arial Black",Arial;font-size:15px}.item p{margin:0;color:var(--su);font-size:14.5px;line-height:1.45}
+.club{background:var(--tx);color:#fff;border-radius:22px;padding:22px 20px;position:relative;overflow:hidden}
+.club h3{font-family:"Arial Black",Arial;font-size:22px;margin:8px 0}.club h3 i{font-family:Georgia,serif;color:var(--cl)}
+.club .tag{display:inline-block;background:var(--cl);color:var(--tx);font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
+.club a{display:block;text-align:center;margin-top:14px;padding:15px;border-radius:14px;background:var(--cl);color:var(--tx);font-family:"Arial Black",Arial;text-decoration:none;box-shadow:0 5px 0 #000}
+.carga{display:none;text-align:center;padding:40px 18px}.carga .calc{animation:flota 1.2s ease-in-out infinite;margin:0 0 18px}
+.carga .tec i{animation:pulso 1s infinite}.carga .tec i:nth-child(2){animation-delay:.15s}.carga .tec i:nth-child(3){animation-delay:.3s}.carga .tec i:nth-child(4){animation-delay:.45s}.carga .tec i:nth-child(5){animation-delay:.6s}.carga .tec i:nth-child(6){animation-delay:.75s}
+@keyframes pulso{50%{background:var(--am)}}.carga p{font-family:Georgia,serif;font-style:italic;color:var(--am);font-size:19px;min-height:26px}
+.err{color:#9b3b2a;text-align:center;font-weight:700;margin:12px 0 0;min-height:1em}
+.usada{text-align:center}.usada a{color:var(--am);font-weight:700}
+.legal{font-size:11.5px;color:#9a9c86;text-align:center}.legal a{color:inherit}
+.curva{position:relative;max-width:340px;margin:14px auto 0;background:rgba(0,0,0,.25);border-radius:18px;padding:14px 14px 10px}
+.curva svg{width:100%;display:block}.curva .ejes{fill:none;stroke:rgba(255,255,255,.25);stroke-width:1.5}
+.curva .cv{fill:none;stroke:var(--lz);stroke-width:4;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:dibuja 2s .3s cubic-bezier(.3,.8,.2,1) forwards}
+.curva .pt{fill:#ff3b30;opacity:0;animation:aparece .3s 2.2s forwards}@keyframes dibuja{to{stroke-dashoffset:0}}@keyframes aparece{to{opacity:1}}
+.curva .nota{position:absolute;top:44px;right:22px;font:900 34px "Arial Black",Arial;color:#fff}.curva .nota small{font-size:14px;opacity:.7}
+
+.sube{display:flex;align-items:center;gap:12px;border:2px dashed #C9CCB2;border-radius:14px;padding:12px;background:var(--cr);cursor:pointer;margin-bottom:8px}
+.sube input{display:none}.sube .mini{flex:none;width:54px;height:54px;border-radius:10px;background:#E3E5D2 center/cover;display:flex;align-items:center;justify-content:center;font-size:22px}
+.sube{font:400 14px Arimo,Helvetica,Arial,sans-serif;letter-spacing:0;margin:0 0 8px}.sube strong{display:block;font-family:"Arial Black",Arial;font-size:13px}.sube small{display:block;color:var(--su);font-size:12.5px;line-height:1.35}.sube.ok{border-style:solid;border-color:var(--am)}
+.pt{margin-left:auto;font-family:"Arial Black",Arial;font-size:13px;color:var(--am);white-space:nowrap}
+.copia{background:var(--cr);border:2px solid #E3E5D2;border-radius:12px;padding:12px 14px;white-space:pre-line;font-size:15px;margin:6px 0}
+.btn2{display:inline-block;margin-top:4px;padding:7px 12px;border:0;border-radius:999px;background:var(--am);color:#fff;font:700 12px Arial;cursor:pointer;width:auto;box-shadow:none;animation:none}
+.tags span{display:inline-block;margin:4px 6px 0 0;padding:7px 12px;border-radius:999px;background:var(--lz);font-weight:700;font-size:13px}
+.gratis{display:block;text-align:center;margin-top:10px;padding:15px;border-radius:14px;background:#fff;color:var(--tx);font-family:"Arial Black",Arial;text-decoration:none;border:2px solid var(--tx)}
+</style></head><body>
+<section class="hero"><div class="top"><a href="../">← SERGIO SUÁREZ</a><span>ANÁLISIS DE PERFIL</span></div>
+<div class="hola">gratis y en 1 minuto 🔍</div><h1>Analizo tu <span>perfil</span> con IA</h1>
+<p>Sube capturas de tu Instagram y te digo, con mi método, qué falla en tu foto, tu bio, tus destacadas y tus fijados. Y te devuelvo la bio reescrita.</p>
+</section>
+<div class="linea"><div class="pistas"><i style="--w:18%"></i><i style="--w:9%"></i><i style="--w:24%"></i><i style="--w:12%"></i><i style="--w:20%"></i><i style="--w:14%"></i></div><div class="cabezal"></div><div class="subs"><span>CONTENIDO</span> <span>DESDE</span> <span class="hl">CERO</span> <span>·</span> <span>PASO</span> <span>A</span> <span>PASO</span> <span>·</span> <span class="hl">GRATIS</span></div></div>
+<div class="w">
+<form id="f" class="paso"><h2>Tu <i>perfil</i></h2><p class="s">Entra en tu perfil de Instagram, haz capturas y súbelas aquí. <mark>Las capturas no se guardan</mark>: solo se analizan.</p>
+<label><b>1</b>TUS CAPTURAS</label>
+<label class="sube" data-i="0"><input type="file" accept="image/*"><span class="mini">📸</span><span><strong>Parte de arriba</strong><small>Foto, nombre, bio, enlace y destacadas (obligatoria)</small></span></label>
+<label class="sube" data-i="1"><input type="file" accept="image/*"><span class="mini">🧱</span><span><strong>Tu cuadrícula</strong><small>Desliza un poco y captura las primeras publicaciones (opcional)</small></span></label>
+<label class="sube" data-i="2"><input type="file" accept="image/*"><span class="mini">⭐</span><span><strong>Otra captura</strong><small>Más cuadrícula o tus fijados (opcional)</small></span></label>
+<label><b>2</b>TU INSTAGRAM</label><input name="ig" placeholder="@tucuenta" required>
+<label><b>3</b>A QUÉ TE DEDICAS</label><input name="cuenta" placeholder="Ej.: peluquería en Alicante" required>
+<label><b>4</b>QUÉ QUIERES CONSEGUIR CON INSTAGRAM</label><input name="objetivo" placeholder="Ej.: que me pidan cita por DM" required>
+<label><b>5</b>TU NOMBRE Y TU EMAIL</label><input name="nombre" placeholder="Tu nombre" required><input name="email" type="email" placeholder="tu@email.com" required style="margin-top:8px">
+<button>Analizar mi perfil →</button>
+<p class="err" id="err"></p><p class="aviso">Te llegarán mis emails. Te das de baja con un clic. <a href="../legal/privacidad/" style="color:inherit">Privacidad</a>.</p></form>
+<div class="paso carga" id="carga"><div class="calc"><div class="pant">…</div><div class="tec"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p id="msg">Mirando tu foto…</p></div>
+<div id="res"><div class="paso nota"><div class="aro"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#EEF0E2" stroke-width="14" fill="none"/><circle id="arc" cx="85" cy="85" r="74" stroke="#5A5D2F" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/></svg><b id="num">0</b></div>
+<div class="veredicto" id="ver"></div><p class="s" id="paso1" style="margin-top:16px"></p></div>
+<div class="paso" id="items"></div>
+<div class="paso"><h2>Tu bio, <i>reescrita</i></h2><p class="s">Cópiala y cambia lo que esté entre corchetes.</p><div class="copia" id="bio"></div><button type="button" class="btn2" onclick="copia(bio,this)">Copiar bio</button>
+<h2 style="margin-top:18px">Tu <i>nombre</i> de perfil</h2><p class="s">La línea en negrita. Es lo que encuentra el buscador.</p><div id="nombres"></div>
+<h2 style="margin-top:18px">Tus <i>destacadas</i></h2><div class="tags" id="dest"></div></div>
+<div class="paso"><h2>¿Quieres <i>más</i>?</h2><p class="s">Tengo más guías gratis para lo siguiente: la bio, los formatos, los ganchos y el algoritmo.</p><a class="gratis" href="../biblioteca/?de=analisis">Ver mis guías gratis →</a></div>
+<div class="club"><span class="tag">Paso a paso y acompañado</span><h3>Montarlo conmigo, <i>en el Club</i></h3><p style="opacity:.85;margin:0">En Club Desde Cero tienes la formación de cero a tu primer reel con visitas, la IA de Hooks y una mentoría en directo cada sábado donde reviso cuentas.</p><a href="https://www.skool.com/club-desde-cero-1431?de=analisis">Entrar en Club Desde Cero →</a></div>
+<p class="firma">Si yo puedo, tú puedes.</p></div>
+</div>
+<script>
+var API=location.hostname==="guias.sergiosuarezmp.com"?"/api/perfil":"https://calculadora-viral.sergiosuarezmp.workers.dev/api/perfil";
+var ML="https://assets.mailerlite.com/jsonp/2784457/forms/203759816502412715/subscribe";
+var FOTOS=[];
+function esc(t){return String(t||"").replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function copia(el,b){navigator.clipboard&&navigator.clipboard.writeText(el.textContent);b.textContent="¡Copiado!";setTimeout(function(){b.textContent="Copiar"},1500)}
+document.querySelectorAll(".sube").forEach(function(l){var inp=l.querySelector("input");inp.onchange=function(){var file=inp.files[0];if(!file)return;var im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);var u=c.toDataURL("image/jpeg",.82);FOTOS[l.dataset.i]=u.split(",")[1];l.classList.add("ok");var m=l.querySelector(".mini");m.textContent="";m.style.backgroundImage="url("+u+")"};im.src=URL.createObjectURL(file)}});
+function pinta(r){f.style.display="none";res.style.display="block";var n=Math.max(0,Math.min(100,r.nota|0));
+ requestAnimationFrame(function(){arc.style.strokeDashoffset=465*(1-n/100)});var t0=performance.now();(function g(){var p=Math.min((performance.now()-t0)/1400,1);num.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(g)})();
+ ver.textContent=r.veredicto;paso1.innerHTML="<b>Lo primero que cambiaría hoy:</b> "+esc(r.primer_paso);
+ items.innerHTML=(r.puntos||[]).map(function(p){return '<div class="item"><div class="sem '+p.c+'">'+({v:"✓",a:"!",r:"✕"})[p.c]+'</div><div><h3>'+esc(p.t)+'</h3><p>'+esc(p.x)+'</p></div><span class="pt">'+(p.p|0)+"/"+(p.max|0)+"</span></div>"}).join("");
+ bio.textContent=(r.bio_nueva||"").replace(/\\n/g,"\n");
+ nombres.innerHTML=(r.nombre_nuevo||[]).map(function(x,i){return '<div class="copia" id="nn'+i+'">'+esc(x)+'</div>'}).join("");
+ [res].concat([].slice.call(res.querySelectorAll(".ent"))).forEach(function(x){x.style.animationPlayState="running"});dest.innerHTML=(r.destacadas||[]).map(function(x){return "<span>"+esc(x)+"</span>"}).join("");scrollTo(0,0)}
+var MSG=["Mirando tu foto…","Leyendo tu bio…","Revisando tus destacadas…","Mirando tus fijados…","Reescribiendo tu bio…","Calculando la nota…"];
+f.onsubmit=function(e){e.preventDefault();err.textContent="";
+ if(!FOTOS[0]){err.textContent="Sube al menos la captura de la parte de arriba de tu perfil";return}
+ var d={};new FormData(f).forEach(function(v,k){if(typeof v==="string")d[k]=v.trim()});d.ig="@"+(d.ig||"").replace(/^@+/,"").toLowerCase();d.fotos=FOTOS.filter(Boolean);
+ var m=new FormData();m.append("fields[email]",d.email);m.append("fields[name]",d.nombre);m.append("fields[guia]","analisis");m.append("ml-submit","1");m.append("anticsrf","true");
+ fetch(ML,{method:"POST",body:m,mode:"no-cors"}).catch(function(){});
+ f.style.display="none";carga.style.display="block";scrollTo(0,carga.offsetTop-20);var i=0,iv=setInterval(function(){msg.textContent=MSG[++i%MSG.length]},1800);
+ fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){clearInterval(iv);carga.style.display="none";
+   if(!r||r.error||typeof r.nota!=="number")throw new Error(r&&r.error||"Error");pinta(r)})
+ .catch(function(x){clearInterval(iv);carga.style.display="none";f.style.display="block";err.textContent=(x&&x.message&&x.message!=="Error"?x.message:"No he podido analizarlo. Prueba otra vez en un rato.")})};
+if(new URLSearchParams(location.search).has("demo"))pinta({nota:46,veredicto:"Hay que darle una vuelta 🔧",primer_paso:"Pon en tu nombre lo que haces: es lo que encuentra el buscador.",puntos:[{t:"Nombre del perfil",c:"r",p:2,max:12,x:"Solo pone tu nombre. Añade lo que haces: «Laura | Peluquería en Alicante»."},{t:"Bio · identidad",c:"a",p:7,max:14,x:"Dices lo que eres, no a quién ayudas ni qué cambia para esa persona."},{t:"Destacadas",c:"v",p:8,max:10,x:"Tienes Resultados y Servicios. Falta una de preguntas frecuentes."}],nombre_nuevo:["Laura | Peluquería Alicante","Laura · Color y corte"],bio_nueva:"Ayudo a mujeres de Alicante a llevar el pelo que les gusta ✂️\n[tu dato]\nSin citas eternas\n👇 Pide tu cita por DM",destacadas:["Mi historia","Resultados","Servicios","Preguntas"]});
+</script><script src="../anim.js"></script></body></html>
